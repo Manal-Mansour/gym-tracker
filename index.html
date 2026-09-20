@@ -902,6 +902,50 @@
                 margin: 0 auto;
             }
         }
+
+        /* Auth Widget Styles */
+        .auth-widget-btn {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+        }
+        .auth-widget-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+        }
+        .auth-user-dropdown-btn {
+            background: rgba(16, 185, 129, 0.25);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .auth-user-dropdown-btn:hover {
+            background: rgba(16, 185, 129, 0.38);
+            color: #ffffff;
+        }
+        .auth-email-truncate {
+            max-width: 140px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
     </style>
 </head>
 <body>
@@ -911,9 +955,16 @@
         <div class="container-app">
             <div class="app-title">
                 <span><i class="fa-solid fa-dumbbell me-2"></i> سجل متابعة المقاومة</span>
-                <span id="saveStatusIndicator" class="badge bg-success bg-opacity-75" style="font-size: 0.72rem; font-weight: 700;">
-                    <i class="fa-solid fa-cloud-arrow-up me-1"></i> جاهز
-                </span>
+                <div class="d-flex align-items-center gap-2">
+                    <span id="saveStatusIndicator" class="badge bg-success bg-opacity-75" style="font-size: 0.72rem; font-weight: 700;">
+                        <i class="fa-solid fa-cloud-arrow-up me-1"></i> جاهز
+                    </span>
+                    <div id="authHeaderContainer">
+                        <button type="button" class="auth-widget-btn" onclick="openAuthModal('login')">
+                            <i class="fa-solid fa-user"></i> <span>تسجيل الدخول</span>
+                        </button>
+                    </div>
+                </div>
             </div>
             <div class="subtitle">Full Body A / B / C • Lower Body & Glutes Focus</div>
         </div>
@@ -1169,6 +1220,96 @@
         </div>
     </div>
 
+    <!-- Authentication Modal (Signup & Login) -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="modal-header bg-dark text-white border-0 py-3 px-4">
+                    <h5 class="modal-title fw-bold d-flex align-items-center" id="authModalLabel">
+                        <i class="fa-solid fa-cloud-arrow-up text-warning me-2"></i> مزامنة الحساب سحابياً
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body p-4 bg-light">
+                    <!-- Nav Tabs -->
+                    <ul class="nav nav-pills nav-fill mb-3 bg-white p-1 rounded-3 shadow-sm" id="authTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-bold py-2" id="tab-login-btn" data-bs-toggle="tab" data-bs-target="#tab-pane-login" type="button" role="tab">
+                                <i class="fa-solid fa-right-to-bracket me-1"></i> تسجيل الدخول
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold py-2" id="tab-signup-btn" data-bs-toggle="tab" data-bs-target="#tab-pane-signup" type="button" role="tab">
+                                <i class="fa-solid fa-user-plus me-1"></i> إنشاء حساب جديد
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Panes -->
+                    <div class="tab-content">
+                        <!-- Login Form -->
+                        <div class="tab-pane fade show active" id="tab-pane-login" role="tabpanel">
+                            <form id="formLogin" onsubmit="handleLoginSubmit(event)">
+                                <div class="alert alert-danger d-none py-2 px-3 small fw-bold" id="loginAlert"></div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">البريد الإلكتروني</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="fa-solid fa-envelope"></i></span>
+                                        <input type="email" class="form-control border-start-0" id="loginEmail" placeholder="name@example.com" required dir="ltr">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">كلمة المرور</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="fa-solid fa-lock"></i></span>
+                                        <input type="password" class="form-control border-start-0" id="loginPassword" placeholder="••••••••" required dir="ltr">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-3 shadow-sm" id="loginSubmitBtn">
+                                    <span class="spinner-border spinner-border-sm me-1 d-none" id="loginSpinner"></span>
+                                    <span>تسجيل الدخول</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Signup Form -->
+                        <div class="tab-pane fade" id="tab-pane-signup" role="tabpanel">
+                            <form id="formSignup" onsubmit="handleSignupSubmit(event)">
+                                <div class="alert alert-danger d-none py-2 px-3 small fw-bold" id="signupAlert"></div>
+                                <div class="alert alert-success d-none py-2 px-3 small fw-bold" id="signupSuccessAlert"></div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">البريد الإلكتروني</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="fa-solid fa-envelope"></i></span>
+                                        <input type="email" class="form-control border-start-0" id="signupEmail" placeholder="name@example.com" required dir="ltr">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">كلمة المرور (6 أحرف على الأقل)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="fa-solid fa-lock"></i></span>
+                                        <input type="password" class="form-control border-start-0" id="signupPassword" placeholder="••••••••" required minlength="6" dir="ltr">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">تأكيد كلمة المرور</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="fa-solid fa-lock"></i></span>
+                                        <input type="password" class="form-control border-start-0" id="signupConfirmPassword" placeholder="••••••••" required minlength="6" dir="ltr">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100 py-2 fw-bold rounded-3 shadow-sm" id="signupSubmitBtn">
+                                    <span class="spinner-border spinner-border-sm me-1 d-none" id="signupSpinner"></span>
+                                    <span>إنشاء الحساب ومزامنة البيانات</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         // Exercise animated demonstration GIFs database (verified CDN endpoints)
@@ -1234,6 +1375,517 @@
         let currentViewMode = localStorage.getItem('gym_tracker_view_mode') || 'cards';
         let showExerciseGifs = localStorage.getItem('gym_tracker_show_gifs') !== 'false';
         let autoSaveTimer = null;
+
+        // Authentication & Cloud Sync Configuration
+        const AUTH_TOKEN_KEY = 'gym_auth_token';
+        const AUTH_USER_KEY = 'gym_auth_user';
+        let cloudSyncTimeout = null;
+        let workoutSyncTimeout = null;
+        let authModalInstance = null;
+
+        function getAuthToken() {
+            return localStorage.getItem(AUTH_TOKEN_KEY);
+        }
+
+        function getAuthUserEmail() {
+            return localStorage.getItem(AUTH_USER_KEY) || '';
+        }
+
+        function isUserLoggedIn() {
+            return !!getAuthToken();
+        }
+
+        function getAuthHeaders() {
+            const token = getAuthToken();
+            const headers = { 'Content-Type': 'application/json' };
+            if (token) {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
+            return headers;
+        }
+
+        function setCloudSyncStatus(status, text) {
+            const indicator = document.getElementById('saveStatusIndicator');
+            if (!indicator) return;
+
+            if (status === 'syncing') {
+                indicator.className = 'badge bg-warning text-dark';
+                indicator.innerHTML = `<i class="fa-solid fa-rotate fa-spin me-1"></i> ${text || 'جاري المزامنة...'}`;
+            } else if (status === 'synced') {
+                indicator.className = 'badge bg-success';
+                indicator.innerHTML = `<i class="fa-solid fa-cloud-check me-1"></i> ${text || 'محفوظ سحابياً ✓'}`;
+            } else if (status === 'offline') {
+                indicator.className = 'badge bg-secondary';
+                indicator.innerHTML = `<i class="fa-solid fa-hard-drive me-1"></i> ${text || 'محلي فقط'}`;
+            } else if (status === 'error') {
+                indicator.className = 'badge bg-danger';
+                indicator.innerHTML = `<i class="fa-solid fa-cloud-bolt me-1"></i> ${text || 'خطأ في الاتصال'}`;
+            } else {
+                indicator.className = 'badge bg-success bg-opacity-75';
+                indicator.innerHTML = `<i class="fa-solid fa-cloud-arrow-up me-1"></i> ${text || 'جاهز'}`;
+            }
+        }
+
+        function updateAuthHeaderUI() {
+            const container = document.getElementById('authHeaderContainer');
+            if (!container) return;
+
+            if (isUserLoggedIn()) {
+                const email = getAuthUserEmail() || 'حسابي';
+                container.innerHTML = `
+                    <div class="dropdown d-inline-block">
+                        <button class="auth-user-dropdown-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="${email}">
+                            <i class="fa-solid fa-circle-user text-success"></i>
+                            <span class="auth-email-truncate">${email}</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 mt-1" style="font-size: 0.85rem;">
+                            <li><h6 class="dropdown-header small text-muted">${email}</h6></li>
+                            <li><hr class="dropdown-divider my-1"></li>
+                            <li>
+                                <a class="dropdown-item py-2" href="javascript:void(0)" onclick="syncAllDataToCloud(true)">
+                                    <i class="fa-solid fa-arrows-rotate text-primary me-2"></i> مزامنة الآن (Sync Now)
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider my-1"></li>
+                            <li>
+                                <a class="dropdown-item text-danger py-2" href="javascript:void(0)" onclick="logoutUser()">
+                                    <i class="fa-solid fa-right-from-bracket me-2"></i> تسجيل الخروج
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <button type="button" class="auth-widget-btn" onclick="openAuthModal('login')">
+                        <i class="fa-solid fa-user"></i> <span>تسجيل الدخول</span>
+                    </button>
+                `;
+            }
+        }
+
+        function openAuthModal(defaultTab = 'login') {
+            const modalEl = document.getElementById('authModal');
+            if (!modalEl) return;
+
+            const loginAlert = document.getElementById('loginAlert');
+            const signupAlert = document.getElementById('signupAlert');
+            const signupSuccessAlert = document.getElementById('signupSuccessAlert');
+            if (loginAlert) { loginAlert.classList.add('d-none'); loginAlert.innerText = ''; }
+            if (signupAlert) { signupAlert.classList.add('d-none'); signupAlert.innerText = ''; }
+            if (signupSuccessAlert) { signupSuccessAlert.classList.add('d-none'); signupSuccessAlert.innerText = ''; }
+
+            if (defaultTab === 'signup') {
+                const btn = document.getElementById('tab-signup-btn');
+                if (btn) bootstrap.Tab.getOrCreateInstance(btn).show();
+            } else {
+                const btn = document.getElementById('tab-login-btn');
+                if (btn) bootstrap.Tab.getOrCreateInstance(btn).show();
+            }
+
+            authModalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
+            authModalInstance.show();
+        }
+
+        async function handleLoginSubmit(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('loginEmail');
+            const passInput = document.getElementById('loginPassword');
+            const alertEl = document.getElementById('loginAlert');
+            const spinner = document.getElementById('loginSpinner');
+            const submitBtn = document.getElementById('loginSubmitBtn');
+
+            const email = emailInput.value.trim();
+            const password = passInput.value;
+
+            alertEl.classList.add('d-none');
+            spinner.classList.remove('d-none');
+            submitBtn.disabled = true;
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json();
+
+                if (!res.ok || !data.success) {
+                    alertEl.innerText = data.message || 'بيانات الدخول غير صحيحة';
+                    alertEl.classList.remove('d-none');
+                    return;
+                }
+
+                localStorage.setItem(AUTH_TOKEN_KEY, data.token);
+                localStorage.setItem(AUTH_USER_KEY, data.user.email);
+
+                updateAuthHeaderUI();
+                if (authModalInstance) authModalInstance.hide();
+                showToast(`مرحباً بك مجدداً! تم تسجيل الدخول بنجاح ✓`);
+
+                await loadUserDataFromCloud();
+
+            } catch (err) {
+                console.error('[Login Error]:', err);
+                alertEl.innerText = 'تعذر الاتصال بالخادم، يرجى المحاولة لاحقاً';
+                alertEl.classList.remove('d-none');
+            } finally {
+                spinner.classList.add('d-none');
+                submitBtn.disabled = false;
+            }
+        }
+
+        async function handleSignupSubmit(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('signupEmail');
+            const passInput = document.getElementById('signupPassword');
+            const confirmInput = document.getElementById('signupConfirmPassword');
+            const alertEl = document.getElementById('signupAlert');
+            const spinner = document.getElementById('signupSpinner');
+            const submitBtn = document.getElementById('signupSubmitBtn');
+
+            const email = emailInput.value.trim();
+            const password = passInput.value;
+            const confirm = confirmInput.value;
+
+            alertEl.classList.add('d-none');
+
+            if (password !== confirm) {
+                alertEl.innerText = 'كلمتا المرور غير متطابقتين';
+                alertEl.classList.remove('d-none');
+                return;
+            }
+
+            if (password.length < 6) {
+                alertEl.innerText = 'كلمة المرور يجب أن لا تقل عن 6 أحرف';
+                alertEl.classList.remove('d-none');
+                return;
+            }
+
+            spinner.classList.remove('d-none');
+            submitBtn.disabled = true;
+
+            try {
+                const res = await fetch('/api/auth/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json();
+
+                if (!res.ok || !data.success) {
+                    alertEl.innerText = data.message || 'فشل إنشاء الحساب';
+                    alertEl.classList.remove('d-none');
+                    return;
+                }
+
+                localStorage.setItem(AUTH_TOKEN_KEY, data.token);
+                localStorage.setItem(AUTH_USER_KEY, data.user.email);
+
+                updateAuthHeaderUI();
+                if (authModalInstance) authModalInstance.hide();
+                showToast(`تم إنشاء حسابك بنجاح! جاري مزامنة بياناتك سحابياً...`);
+
+                await syncAllDataToCloud(false);
+                setCloudSyncStatus('synced', 'محفوظ سحابياً ✓');
+
+            } catch (err) {
+                console.error('[Signup Error]:', err);
+                alertEl.innerText = 'تعذر الاتصال بالخادم، يرجى المحاولة لاحقاً';
+                alertEl.classList.remove('d-none');
+            } finally {
+                spinner.classList.add('d-none');
+                submitBtn.disabled = false;
+            }
+        }
+
+        function logoutUser(notify = true) {
+            localStorage.removeItem(AUTH_TOKEN_KEY);
+            localStorage.removeItem(AUTH_USER_KEY);
+            updateAuthHeaderUI();
+            setCloudSyncStatus('offline', 'محلي فقط');
+            if (notify) {
+                showToast('تم تسجيل الخروج بنجاح.');
+            }
+        }
+
+        // Fetch user data from Cloud MongoDB and populate into localStorage & view
+        async function loadUserDataFromCloud() {
+            if (!isUserLoggedIn()) return;
+            setCloudSyncStatus('syncing', 'جاري جلب البيانات...');
+
+            try {
+                const res = await fetch('/api/sync', {
+                    headers: getAuthHeaders()
+                });
+
+                if (res.status === 401) {
+                    logoutUser(false);
+                    return;
+                }
+
+                if (!res.ok) {
+                    throw new Error(`HTTP error ${res.status}`);
+                }
+
+                const data = await res.json();
+
+                // 1. Populate Progress records
+                if (Array.isArray(data.progress)) {
+                    data.progress.forEach(p => {
+                        if (p.week) {
+                            if (p.weight !== undefined) localStorage.setItem(`prog_w${p.week}_weight`, p.weight);
+                            if (p.waist !== undefined) localStorage.setItem(`prog_w${p.week}_waist`, p.waist);
+                            if (p.progress !== undefined) localStorage.setItem(`prog_w${p.week}_progress`, p.progress);
+                            if (p.notes !== undefined) localStorage.setItem(`prog_w${p.week}_notes`, p.notes);
+                        }
+                    });
+                }
+
+                // 2. Populate Workout Logs
+                if (Array.isArray(data.workouts)) {
+                    data.workouts.forEach(w => {
+                        if (w.day && w.week && w.exerciseIndex !== undefined) {
+                            if (Array.isArray(w.sets)) {
+                                w.sets.forEach(s => {
+                                    const key = `workout_${w.day}_w${w.week}_ex${w.exerciseIndex}_s${s.setNumber}`;
+                                    const val = s.raw || formatSetValue(s.weight, s.reps);
+                                    localStorage.setItem(key, val);
+                                });
+                            }
+                            if (w.rir !== undefined) {
+                                localStorage.setItem(`workout_${w.day}_w${w.week}_ex${w.exerciseIndex}_rir`, w.rir);
+                            }
+                            if (w.note !== undefined) {
+                                localStorage.setItem(`workout_${w.day}_w${w.week}_ex${w.exerciseIndex}_note`, w.note);
+                            }
+                        }
+                    });
+                }
+
+                renderAllViews();
+                setCloudSyncStatus('synced', 'تم التحديث سحابياً ✓');
+            } catch (err) {
+                console.error('[Cloud Load Error]:', err);
+                setCloudSyncStatus('error', 'خطأ في جلب البيانات');
+            }
+        }
+
+        // Save single week progress to Cloud
+        async function saveProgressToCloud(week) {
+            if (!isUserLoggedIn()) return;
+            setCloudSyncStatus('syncing', 'جاري حفظ القياسات...');
+
+            const weight = localStorage.getItem(`prog_w${week}_weight`) || '';
+            const waist = localStorage.getItem(`prog_w${week}_waist`) || '';
+            const progress = localStorage.getItem(`prog_w${week}_progress`) || '';
+            const notes = localStorage.getItem(`prog_w${week}_notes`) || '';
+
+            try {
+                const res = await fetch('/api/progress', {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({
+                        week,
+                        weight,
+                        waist,
+                        progress,
+                        notes
+                    })
+                });
+                if (res.ok) {
+                    setCloudSyncStatus('synced', 'محفوظ سحابياً ✓');
+                } else {
+                    setCloudSyncStatus('error', 'تعذر الحفظ');
+                }
+            } catch (err) {
+                console.error('[Save Progress Error]:', err);
+                setCloudSyncStatus('error', 'خطأ اتصال');
+            }
+        }
+
+        // Debounce cloud progress saving
+        function debounceCloudProgressSync(week) {
+            if (!isUserLoggedIn()) return;
+            clearTimeout(cloudSyncTimeout);
+            setCloudSyncStatus('syncing', 'جاري الحفظ...');
+            cloudSyncTimeout = setTimeout(() => {
+                saveProgressToCloud(week);
+            }, 800);
+        }
+
+        // Save single exercise workout to Cloud
+        async function saveWorkoutToCloud(day, idx) {
+            if (!isUserLoggedIn()) return;
+            setCloudSyncStatus('syncing', 'جاري حفظ التمرين...');
+
+            const ex = exercisesData[day][idx];
+            const sets = [];
+            for (let s = 1; s <= ex.sets; s++) {
+                const key = `workout_${day}_w${currentWeek}_ex${idx}_s${s}`;
+                const val = localStorage.getItem(key) || '';
+                const parsed = parseSetValue(val);
+                sets.push({
+                    setNumber: s,
+                    weight: parsed.weight,
+                    reps: parsed.reps,
+                    raw: val
+                });
+            }
+
+            const rirKey = `workout_${day}_w${currentWeek}_ex${idx}_rir`;
+            const rir = localStorage.getItem(rirKey) || '';
+
+            const noteKey = `workout_${day}_w${currentWeek}_ex${idx}_note`;
+            const note = localStorage.getItem(noteKey) || '';
+
+            try {
+                const res = await fetch('/api/workouts', {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({
+                        day,
+                        week: parseInt(currentWeek, 10),
+                        exerciseIndex: idx,
+                        exerciseName: ex.name,
+                        sets,
+                        rir,
+                        note
+                    })
+                });
+                if (res.ok) {
+                    setCloudSyncStatus('synced', 'محفوظ سحابياً ✓');
+                } else {
+                    setCloudSyncStatus('error', 'تعذر الحفظ');
+                }
+            } catch (err) {
+                console.error('[Save Workout Error]:', err);
+                setCloudSyncStatus('error', 'خطأ اتصال');
+            }
+        }
+
+        // Debounce cloud workout saving
+        function debounceCloudWorkoutSync(day, idx) {
+            if (!isUserLoggedIn()) return;
+            clearTimeout(workoutSyncTimeout);
+            setCloudSyncStatus('syncing', 'جاري الحفظ...');
+            workoutSyncTimeout = setTimeout(() => {
+                saveWorkoutToCloud(day, idx);
+            }, 1000);
+        }
+
+        // Sync all local data to Cloud in batch
+        async function syncAllDataToCloud(notify = true) {
+            if (!isUserLoggedIn()) {
+                if (notify) openAuthModal('login');
+                return;
+            }
+
+            setCloudSyncStatus('syncing', 'جاري مزامنة الكل...');
+
+            // Collect all 8 weeks of progress
+            const progressList = [];
+            for (let w = 1; w <= 8; w++) {
+                const weight = localStorage.getItem(`prog_w${w}_weight`) || '';
+                const waist = localStorage.getItem(`prog_w${w}_waist`) || '';
+                const progress = localStorage.getItem(`prog_w${w}_progress`) || '';
+                const notes = localStorage.getItem(`prog_w${w}_notes`) || '';
+                if (weight || waist || progress || notes) {
+                    progressList.push({ week: w, weight, waist, progress, notes });
+                }
+            }
+
+            // Collect all workouts across weeks 1..8 and days A, B, C
+            const workoutsList = [];
+            ['A', 'B', 'C'].forEach(day => {
+                exercisesData[day].forEach((ex, idx) => {
+                    for (let w = 1; w <= 8; w++) {
+                        const sets = [];
+                        let hasData = false;
+                        for (let s = 1; s <= ex.sets; s++) {
+                            const val = localStorage.getItem(`workout_${day}_w${w}_ex${idx}_s${s}`) || '';
+                            const parsed = parseSetValue(val);
+                            if (val) hasData = true;
+                            sets.push({
+                                setNumber: s,
+                                weight: parsed.weight,
+                                reps: parsed.reps,
+                                raw: val
+                            });
+                        }
+                        const rir = localStorage.getItem(`workout_${day}_w${w}_ex${idx}_rir`) || '';
+                        const note = localStorage.getItem(`workout_${day}_w${w}_ex${idx}_note`) || '';
+                        if (rir || note) hasData = true;
+
+                        if (hasData) {
+                            workoutsList.push({
+                                day,
+                                week: w,
+                                exerciseIndex: idx,
+                                exerciseName: ex.name,
+                                sets,
+                                rir,
+                                note
+                            });
+                        }
+                    }
+                });
+            });
+
+            try {
+                const res = await fetch('/api/sync', {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({
+                        progress: progressList,
+                        workouts: workoutsList
+                    })
+                });
+
+                if (res.ok) {
+                    setCloudSyncStatus('synced', 'محفوظ سحابياً ✓');
+                    if (notify) showToast('تمت المزامنة وحفظ جميع التمارين والقياسات سحابياً بنجاح! ✓');
+                } else {
+                    setCloudSyncStatus('error', 'فشلت المزامنة');
+                    if (notify) showToast('حدث خطأ أثناء المزامنة السحابية');
+                }
+            } catch (err) {
+                console.error('[Sync All Error]:', err);
+                setCloudSyncStatus('error', 'خطأ اتصال بالسحابة');
+            }
+        }
+
+        async function initAuthAndSync() {
+            updateAuthHeaderUI();
+            const token = getAuthToken();
+            if (token) {
+                setCloudSyncStatus('syncing', 'جاري المزامنة...');
+                try {
+                    const res = await fetch('/api/auth/me', {
+                        headers: getAuthHeaders()
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.user && data.user.email) {
+                            localStorage.setItem(AUTH_USER_KEY, data.user.email);
+                        }
+                        updateAuthHeaderUI();
+                        await loadUserDataFromCloud();
+                    } else if (res.status === 401) {
+                        logoutUser(false);
+                    } else {
+                        setCloudSyncStatus('error', 'تعذر الاتصال');
+                    }
+                } catch (err) {
+                    console.warn('[Sync] Offline or connection error:', err);
+                    setCloudSyncStatus('offline', 'محلي فقط');
+                }
+            } else {
+                setCloudSyncStatus('offline', 'محلي فقط');
+            }
+        }
 
         // Parse and serialize set values with full backward compatibility
         function parseSetValue(str) {
@@ -1722,6 +2374,7 @@
 
             triggerAutoSaveFeedback();
             updateExerciseCardStatus(day, idx);
+            debounceCloudWorkoutSync(day, idx);
         }
 
         function handleRirInput(day, idx, value) {
@@ -1751,6 +2404,7 @@
 
             triggerAutoSaveFeedback();
             updateExerciseCardStatus(day, idx);
+            debounceCloudWorkoutSync(day, idx);
         }
 
         function selectQuickRir(day, idx, val) {
@@ -1787,6 +2441,7 @@
             }
 
             triggerAutoSaveFeedback();
+            debounceCloudWorkoutSync(day, idx);
         }
 
         function toggleExerciseNote(day, idx) {
@@ -1847,6 +2502,10 @@
                 if (input.value !== value) input.value = value;
             });
             triggerAutoSaveFeedback();
+            const match = key.match(/^prog_w(\d+)_/);
+            if (match) {
+                debounceCloudProgressSync(parseInt(match[1], 10));
+            }
         }
 
         // Quick action: Copy Set 1 to remaining sets
@@ -1876,6 +2535,7 @@
             showToast(`تم نسخ بيانات المجموعة 1 لباقي المجموعات!`);
             triggerAutoSaveFeedback();
             updateExerciseCardStatus(day, idx);
+            debounceCloudWorkoutSync(day, idx);
         }
 
         // Dynamic Card Status Update
@@ -2015,6 +2675,7 @@
 
             triggerAutoSaveFeedback("تم الحفظ بنجاح ✓");
             showToast(`تم حفظ بيانات التمرين بنجاح! ✓`);
+            saveWorkoutToCloud(day, idx);
         }
 
         // Keyboard navigation handlers
@@ -2090,6 +2751,7 @@
                 showToast("تم حفظ جميع التمارين بنجاح!");
             }
             triggerAutoSaveFeedback("تم الحفظ بنجاح ✓");
+            syncAllDataToCloud(notify);
         }
 
         // Auto-save visual indicator
@@ -2646,6 +3308,7 @@
             }
 
             renderAllViews();
+            initAuthAndSync();
         });
     </script>
 </body>
