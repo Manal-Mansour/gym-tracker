@@ -966,7 +966,7 @@
                     </div>
                 </div>
             </div>
-            <div class="subtitle">Full Body A / B / C • Lower Body & Glutes Focus</div>
+            <div class="subtitle" id="appSubtitle"><span class="badge bg-warning text-dark me-1">المرحلة 2</span> <strong>برنامج النحت المتقدم للجلوتس والقوام الأنثوي (الأسابيع 9–16)</strong></div>
         </div>
     </header>
 
@@ -976,14 +976,26 @@
             <div class="controls-row">
                 <div class="week-select-wrapper">
                     <select id="weekSelect" class="form-select week-select" aria-label="اختر الأسبوع التدريبي">
-                        <option value="1">الأسبوع 1 (Week 1)</option>
-                        <option value="2">الأسبوع 2 (Week 2)</option>
-                        <option value="3">الأسبوع 3 (Week 3)</option>
-                        <option value="4">الأسبوع 4 (Week 4)</option>
-                        <option value="5">الأسبوع 5 (Week 5)</option>
-                        <option value="6">الأسبوع 6 (Week 6)</option>
-                        <option value="7">الأسبوع السابع (Week 7)</option>
-                        <option value="8">الأسبوع الثامن (Week 8)</option>
+                        <optgroup label="✨ المرحلة 2: برنامج النحت المتقدم (الأسابيع 9–16)">
+                            <option value="9">الأسبوع 9 (أسبوع 1 • بداية المرحلة 2)</option>
+                            <option value="10">الأسبوع 10 (أسبوع 2 • زيادة التكرارات)</option>
+                            <option value="11">الأسبوع 11 (أسبوع 3 • رفع الأوزان)</option>
+                            <option value="12">الأسبوع 12 (أسبوع 4 • تراكم الحجم)</option>
+                            <option value="13">الأسبوع 13 (أسبوع 5 • تصعيد الشدة)</option>
+                            <option value="14">الأسبوع 14 (أسبوع 6 • ذروة الأوزان)</option>
+                            <option value="15">الأسبوع 15 (أسبوع 7 • قمة الأداء)</option>
+                            <option value="16">الأسبوع 16 (أسبوع 8 • ديلود واستشفاء)</option>
+                        </optgroup>
+                        <optgroup label="📋 سجل المرحلة 1 (الأسابيع 1–8 السابقة)">
+                            <option value="8">الأسبوع 8</option>
+                            <option value="7">الأسبوع 7</option>
+                            <option value="6">الأسبوع 6</option>
+                            <option value="5">الأسبوع 5</option>
+                            <option value="4">الأسبوع 4</option>
+                            <option value="3">الأسبوع 3</option>
+                            <option value="2">الأسبوع 2</option>
+                            <option value="1">الأسبوع 1</option>
+                        </optgroup>
                     </select>
                 </div>
                 <button type="button" class="btn-toggle-gifs active" id="btnToggleGifs" onclick="toggleGifsVisibility()" title="إظهار أو إخفاء صور التمارين">
@@ -1042,8 +1054,8 @@
         <div id="section-day-A" class="day-section">
             <div class="day-summary-card">
                 <div>
-                    <h6 class="muscle-focus"><i class="fa-solid fa-fire text-danger me-1"></i> Glutes, Quads & Push</h6>
-                    <small class="text-muted">Day A • 8 تمارين أساسية</small>
+                    <h6 class="muscle-focus" id="day-focus-A"><i class="fa-solid fa-fire text-danger me-1"></i> Glute Max Density & Posterior Chain</h6>
+                    <small class="text-muted" id="day-sub-A">Day A • 7 تمارين أساسية</small>
                 </div>
                 <div class="progress-pill" id="day-progress-pill-A">0% مكتمل</div>
             </div>
@@ -1057,7 +1069,7 @@
                 <div class="table-responsive">
                     <table class="table table-bordered align-middle text-center" id="table-A">
                         <thead class="table-light">
-                            <tr><th>التمرين</th><th>Set 1</th><th>Set 2</th><th>Set 3</th><th>RIR</th><th>ملاحظات</th></tr>
+                            <tr><th>التمرين</th><th>Set 1</th><th>Set 2</th><th>Set 3</th><th>Set 4</th><th>RIR</th><th>ملاحظات</th></tr>
                         </thead>
                         <tbody></tbody>
                     </table>
@@ -1069,8 +1081,8 @@
         <div id="section-day-B" class="day-section" style="display: none;">
             <div class="day-summary-card">
                 <div>
-                    <h6 class="muscle-focus"><i class="fa-solid fa-fire text-danger me-1"></i> Back, Hamstrings & Glutes</h6>
-                    <small class="text-muted">Day B • 9 تمارين أساسية</small>
+                    <h6 class="muscle-focus" id="day-focus-B"><i class="fa-solid fa-fire text-danger me-1"></i> Glute Shelf, Quads & Hourglass Taper</h6>
+                    <small class="text-muted" id="day-sub-B">Day B • 7 تمارين أساسية</small>
                 </div>
                 <div class="progress-pill" id="day-progress-pill-B">0% مكتمل</div>
             </div>
@@ -1082,7 +1094,7 @@
                 <div class="table-responsive">
                     <table class="table table-bordered align-middle text-center" id="table-B">
                         <thead class="table-light">
-                            <tr><th>التمرين</th><th>Set 1</th><th>Set 2</th><th>Set 3</th><th>RIR</th><th>ملاحظات</th></tr>
+                            <tr><th>التمرين</th><th>Set 1</th><th>Set 2</th><th>Set 3</th><th>Set 4</th><th>RIR</th><th>ملاحظات</th></tr>
                         </thead>
                         <tbody></tbody>
                     </table>
@@ -1094,8 +1106,8 @@
         <div id="section-day-C" class="day-section" style="display: none;">
             <div class="day-summary-card">
                 <div>
-                    <h6 class="muscle-focus"><i class="fa-solid fa-fire text-danger me-1"></i> Glutes, Legs & Upper</h6>
-                    <small class="text-muted">Day C • 10 تمارين أساسية</small>
+                    <h6 class="muscle-focus" id="day-focus-C"><i class="fa-solid fa-fire text-danger me-1"></i> 360° Glute Isolation & Posterior Chain Sculpt</h6>
+                    <small class="text-muted" id="day-sub-C">Day C • 7 تمارين أساسية</small>
                 </div>
                 <div class="progress-pill" id="day-progress-pill-C">0% مكتمل</div>
             </div>
@@ -1107,7 +1119,7 @@
                 <div class="table-responsive">
                     <table class="table table-bordered align-middle text-center" id="table-C">
                         <thead class="table-light">
-                            <tr><th>التمرين</th><th>Set 1</th><th>Set 2</th><th>Set 3</th><th>RIR</th><th>ملاحظات</th></tr>
+                            <tr><th>التمرين</th><th>Set 1</th><th>Set 2</th><th>Set 3</th><th>Set 4</th><th>RIR</th><th>ملاحظات</th></tr>
                         </thead>
                         <tbody></tbody>
                     </table>
@@ -1205,6 +1217,9 @@
                 <div class="modal-body p-0 text-center bg-black">
                     <div style="min-height: 240px; display: flex; align-items: center; justify-content: center; background: #0b0f19;">
                         <img id="gifModalImage" src="" alt="شرح أداء التمرين" class="img-fluid" style="max-height: 340px; width: 100%; object-fit: contain;">
+                    </div>
+                    <div id="gifModalTipBox" class="p-3 bg-light text-start small border-top d-none" style="font-size: 0.85rem; line-height: 1.5; color: #1e293b;">
+                        <i class="fa-solid fa-lightbulb text-warning me-1"></i> <span id="gifModalTipText"></span>
                     </div>
                 </div>
                 <div class="modal-footer bg-light border-0 py-2 px-3 d-flex justify-content-between">
@@ -1314,28 +1329,62 @@
     <script>
         // Exercise animated demonstration GIFs database (verified CDN endpoints)
         const EXERCISE_GIFS = {
+            // Phase 1 & Retained Exercises
             "Smith Hip Thrust": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-glute-bridge-two-legs-on-bench-male.gif",
+            "Smith Hip Thrust (Paused)": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-glute-bridge-two-legs-on-bench-male.gif",
             "Leg Press": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/sled-45-leg-press.gif",
+            "High & Wide Leg Press": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/sled-45-leg-wide-press.gif",
             "Chest Press": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/lever-chest-press.gif",
+            "Chest Press Machine": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/lever-chest-press.gif",
             "Lat Pulldown": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/cable-lat-pulldown-full-range-of-motion.gif",
             "Leg Extension": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/lever-leg-extension.gif",
             "Leg Outer": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abductors/lever-seated-hip-abduction.gif",
+            "Seated Hip Abduction (Leg Outer)": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abductors/lever-seated-hip-abduction.gif",
             "Cable Triceps": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/cable-pushdown-with-rope-attachment.gif",
+            "Cable Triceps Pushdown": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/cable-pushdown-with-rope-attachment.gif",
             "Abdominal Machine": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/lever-seated-crunch-chest-pad.gif",
             "Leg Curl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/hamstrings/lever-kneeling-leg-curl.gif",
             "Mid Row": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/cable-seated-row.gif",
+            "Mid Row or Lat Pulldown": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/cable-seated-row.gif",
             "Chest-Supported Row 45°": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/lever-t-bar-row.gif",
             "Back Extension": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/spine/hyperextension.gif",
             "Rear Delt / Pec Fly": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/lever-seated-reverse-fly-parallel-grip.gif",
             "Cable Biceps": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/cable-curl.gif",
             "Captain Chair Knee Raise": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/captains-chair-straight-leg-raise.gif",
-            "Shoulder Press": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-standing-overhead-press.gif"
+            "Shoulder Press": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-standing-overhead-press.gif",
+
+            // Phase 2 Advanced Exercises
+            "Dumbbell Romanian Deadlift (RDL)": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/dumbbell-romanian-deadlift.gif",
+            "Glute-Biased Stepper Step-Ups": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/dumbbell-step-up.gif",
+            "Standing Cable Glute Kickbacks": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/cable-standing-hip-extension.gif",
+            "Cable 45° Glute Medius Kickback": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/cable-standing-hip-extension.gif",
+            "Single-Arm Cable Neutral Row": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/cable-seated-one-arm-alternate-row.gif",
+            "Leaning Cable Lateral Raise": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/cable-one-arm-lateral-raise.gif",
+            "Dumbbell Lateral Raise": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-lateral-raise.gif",
+            "45° Glute-Biased Hyperextension": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/spine/hyperextension.gif",
+            "Incline Bench Reverse Crunch": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/reverse-crunch.gif"
         };
 
-        // Exact workout program data preserved verbatim with GIF integration
-        const exercisesData = {
+        // Comprehensive Technique Coaching Tips
+        const TECHNIQUE_TIPS = {
+            "Glute-Biased Stepper Step-Ups": "استخدمي الستيب الرياضي (Cardio Stepper) مع رفع القواعد (Risers) لتحقيق ارتفاع مناسب. احملي الدمبلز في يديكِ، ميلي بالجذع للأمام 30–45°، وضعي كامل باطن القدم على الستيب. ادفعي من كعب القدم للأعلى مع التركيز على عصر الجلوتس، واهبطي ببطء وتحكم تام خلال 3 ثوانٍ بدون القفز من القدم الخلفية.",
+            "Dumbbell Romanian Deadlift (RDL)": "احملي الدمبلز بمحاذاة الفخذين والساقين تماماً، ثني طفيف بالركبة، وادفعي الحوض للخلف كأنك تغلقين باباً بالخلف حتى يصل الدمبل لمنتصف الساق وتشعرين بشد كامل في الفخذ الخلفي والمؤخرة، ثم ادفعي من الكعبين للصعود.",
+            "Standing Cable Glute Kickbacks": "ميلي بالجذع للأمام 30–45°، اثبتي ركبة الارتكاز، وركّزي على دفع القدم للخلف مباشرة مع عصر قوي لقمة الجلوتس لمدة ثانية، وتجنبي تقويس أسفل الظهر.",
+            "Cable 45° Glute Medius Kickback": "ادفعي القدم بزاوية 45 درجة قطرياً للخلف مع ميل خفيف للأمام، لاستهداف عضلات الجلوتس العلوية والجانبية (Glute Medius) لبناء الرف العلوي.",
+            "Leaning Cable Lateral Raise": "ميلي بالجذع بعيداً عن عمود الكابل بزاوية 15–20°، ارفعي الذراع حتى مستوى الكتف بقيادة الكوع للحصول على دوران الكتف الخارجي الذي يجعل الخصر يبدو أنحف وأكثر تناسقاً.",
+            "Dumbbell Lateral Raise": "ميلي بالجذع للأمام بمقدار 10 درجات، ارفعي الدمبلز باتجاه الجانبين بزاوية 30 درجة للأمام قليلاً (Scapular plane) مع قيادة الكوعين لتطوير الكتف الجانبي.",
+            "Smith Hip Thrust": "ثبتي لوحي الكتف على البنش عند أسفل اللوح، الركبتين فوق الكعبين بزاوية 90 درجة عند القمة، الذقن متجه للصدر، واثبتي ثانية واحدة في قمة الانقباض.",
+            "Smith Hip Thrust (Paused)": "نفذي ثباتاً تاماً لمدة ثانيتين كاملتين في قمة الانقباض مع عصر أقصى للجلوتس وتثبيت الحوض قبل النزول المحكوم.",
+            "High & Wide Leg Press": "ضعي القدمين في أعلى المنصة باتساع أكبر من الكتفين وتدوير خفيف للمشطين للخارج، ادفعي من كعب القدم لتحويل التركيز من عضلات الفخذ الأمامية إلى المؤخرة والفخذ الخلفي.",
+            "Single-Arm Cable Neutral Row": "اسحبي الكوع بمحاذاة الخصر مع عصر لوح الكتف للخلف، واتركي الذراع تمتد للأمام بتحكم تام لشد عضلات الظهر الجانبية وإعطاء مظهر متناسق للخصر.",
+            "45° Glute-Biased Hyperextension": "قومي بتدوير مشطي القدمين للخارج 30°، وحني أعلى الظهر قليلاً (تقويس خفيف للأعلى) لتحييد أسفل الظهر وجعل الانقباض بنسبة 100% في الجلوتس والفخذ الخلفي.",
+            "Incline Bench Reverse Crunch": "ثبتي يديكِ أعلى البنش، قومي بلف الحوض للأعلى باتجاه القفص الصدري ورفع أسفل الظهر 2–3 سم عن البنش مع زفير كامل لعزل عضلات أسفل البطن وشد الخصر."
+        };
+
+        // Phase 1 Workout Program (Weeks 1–8 Historical Baseline)
+        const exercisesDataPhase1 = {
             A: [
-                {name: "Smith Hip Thrust", sets: 3, reps: "8–12", focus: "Glutes", gif: EXERCISE_GIFS["Smith Hip Thrust"]},
+                {name: "Smith Hip Thrust", sets: 3, reps: "8–12", focus: "Glutes", gif: EXERCISE_GIFS["Smith Hip Thrust"], techniqueTip: TECHNIQUE_TIPS["Smith Hip Thrust"]},
                 {name: "Leg Press", sets: 3, reps: "10–12", focus: "Quads + Glutes", gif: EXERCISE_GIFS["Leg Press"]},
                 {name: "Chest Press", sets: 3, reps: "8–12", focus: "Chest", gif: EXERCISE_GIFS["Chest Press"]},
                 {name: "Lat Pulldown", sets: 3, reps: "8–12", focus: "Back", gif: EXERCISE_GIFS["Lat Pulldown"]},
@@ -1346,7 +1395,7 @@
             ],
             B: [
                 {name: "Leg Curl", sets: 3, reps: "10–15", focus: "Hamstrings", gif: EXERCISE_GIFS["Leg Curl"]},
-                {name: "Smith Hip Thrust", sets: 3, reps: "10–12", focus: "Glutes", gif: EXERCISE_GIFS["Smith Hip Thrust"]},
+                {name: "Smith Hip Thrust", sets: 3, reps: "10–12", focus: "Glutes", gif: EXERCISE_GIFS["Smith Hip Thrust"], techniqueTip: TECHNIQUE_TIPS["Smith Hip Thrust"]},
                 {name: "Mid Row", sets: 3, reps: "8–12", focus: "Back", gif: EXERCISE_GIFS["Mid Row"]},
                 {name: "Lat Pulldown", sets: 2, reps: "10–12", focus: "Back", gif: EXERCISE_GIFS["Lat Pulldown"]},
                 {name: "Chest-Supported Row 45°", sets: 2, reps: "10–12", focus: "Back", gif: EXERCISE_GIFS["Chest-Supported Row 45°"]},
@@ -1357,7 +1406,7 @@
             ],
             C: [
                 {name: "Leg Press", sets: 3, reps: "10–15", focus: "Quads + Glutes", gif: EXERCISE_GIFS["Leg Press"]},
-                {name: "Smith Hip Thrust", sets: 2, reps: "8–12", focus: "Glutes", gif: EXERCISE_GIFS["Smith Hip Thrust"]},
+                {name: "Smith Hip Thrust", sets: 2, reps: "8–12", focus: "Glutes", gif: EXERCISE_GIFS["Smith Hip Thrust"], techniqueTip: TECHNIQUE_TIPS["Smith Hip Thrust"]},
                 {name: "Leg Curl", sets: 2, reps: "10–15", focus: "Hamstrings", gif: EXERCISE_GIFS["Leg Curl"]},
                 {name: "Chest Press", sets: 2, reps: "8–12", focus: "Chest", gif: EXERCISE_GIFS["Chest Press"]},
                 {name: "Mid Row", sets: 2, reps: "8–12", focus: "Back", gif: EXERCISE_GIFS["Mid Row"]},
@@ -1369,9 +1418,80 @@
             ]
         };
 
+        // Phase 2 Workout Program (Weeks 9–16 Advanced Feminine Sculpt Evolution)
+        const exercisesDataPhase2 = {
+            A: [
+                {name: "Smith Hip Thrust", sets: 4, reps: "8–10", focus: "Glute Max (كثافة وقوة)", gif: EXERCISE_GIFS["Smith Hip Thrust"], baseline: "سجل سابق 40–50 كجم • المستهدف: 42.5–47.5 كجم", techniqueTip: TECHNIQUE_TIPS["Smith Hip Thrust"]},
+                {name: "Dumbbell Romanian Deadlift (RDL)", sets: 3, reps: "10–12", focus: "Glutes + Hamstrings (إطالة وتحديد)", gif: EXERCISE_GIFS["Dumbbell Romanian Deadlift (RDL)"], baseline: "تمرين جديد • المستهدف: دمبلز 12–14 كجم", techniqueTip: TECHNIQUE_TIPS["Dumbbell Romanian Deadlift (RDL)"]},
+                {name: "High & Wide Leg Press", sets: 3, reps: "10–12", focus: "Quads + Glutes (أقدام عريضة وعالية)", gif: EXERCISE_GIFS["High & Wide Leg Press"], baseline: "سجل سابق 50–74 كجم • المستهدف: 55–65 كجم", techniqueTip: TECHNIQUE_TIPS["High & Wide Leg Press"]},
+                {name: "Lat Pulldown", sets: 3, reps: "10–12", focus: "Back (شد الظهر والوضعية)", gif: EXERCISE_GIFS["Lat Pulldown"], baseline: "سجل سابق 20–25 كجم • المستهدف: 20–25 كجم"},
+                {name: "Standing Cable Glute Kickbacks", sets: 3, reps: "12–15", focus: "Glute Max (عزل المؤخرة للخلف)", gif: EXERCISE_GIFS["Standing Cable Glute Kickbacks"], baseline: "تمرين جديد • المستهدف: 7.5–10 كجم كابل", techniqueTip: TECHNIQUE_TIPS["Standing Cable Glute Kickbacks"]},
+                {name: "Leg Curl", sets: 3, reps: "12–15", focus: "Hamstrings (الفخذ الخلفي)", gif: EXERCISE_GIFS["Leg Curl"], baseline: "سجل سابق 20–25 كجم • المستهدف: 20–22.5 كجم"},
+                {name: "Abdominal Machine", sets: 2, reps: "15–20", focus: "Core (شد وتقوية البطن)", gif: EXERCISE_GIFS["Abdominal Machine"], baseline: "سجل سابق 40 كجم • المستهدف: 35–40 كجم"}
+            ],
+            B: [
+                {name: "Glute-Biased Stepper Step-Ups", sets: 3, reps: "10–12", focus: "Glutes + Balance (صعود الستيب الرياضي)", gif: EXERCISE_GIFS["Glute-Biased Stepper Step-Ups"], baseline: "تمرين جديد بالستيب • المستهدف: دمبلز 6–8 كجم", techniqueTip: TECHNIQUE_TIPS["Glute-Biased Stepper Step-Ups"]},
+                {name: "Leg Extension", sets: 3, reps: "12–15", focus: "Quads (ثبات وفصل الفخذ الأمامي)", gif: EXERCISE_GIFS["Leg Extension"], baseline: "سجل سابق 10 كجم • المستهدف: 10–12.5 كجم"},
+                {name: "Single-Arm Cable Neutral Row", sets: 3, reps: "10–12", focus: "Back (سحب أحادي كابل لنحت الظهر)", gif: EXERCISE_GIFS["Single-Arm Cable Neutral Row"], baseline: "تمرين جديد • المستهدف: 15–20 كجم", techniqueTip: TECHNIQUE_TIPS["Single-Arm Cable Neutral Row"]},
+                {name: "Chest Press Machine", sets: 3, reps: "10–12", focus: "Chest / Push (دفع الصدر والوضعية)", gif: EXERCISE_GIFS["Chest Press Machine"], baseline: "سجل سابق 18–22.5 كجم • المستهدف: 15–18 كجم"},
+                {name: "Leaning Cable Lateral Raise", sets: 3, reps: "12–15", focus: "Side Delts (رسم وتوسيع خط الكتف)", gif: EXERCISE_GIFS["Leaning Cable Lateral Raise"], baseline: "تمرين جديد • المستهدف: 2.5–5 كجم كابل", techniqueTip: TECHNIQUE_TIPS["Leaning Cable Lateral Raise"]},
+                {name: "Seated Hip Abduction (Leg Outer)", sets: 3, reps: "15–20", focus: "Glute Medius (ميل أمامي للرف العلوي)", gif: EXERCISE_GIFS["Seated Hip Abduction (Leg Outer)"], baseline: "سجل سابق 30 كجم • المستهدف: 30 كجم مع ميل الجذع"},
+                {name: "Cable Triceps Pushdown", sets: 2, reps: "12–15", focus: "Triceps (شد الذراع بالحبل)", gif: EXERCISE_GIFS["Cable Triceps Pushdown"], baseline: "سجل سابق 20–25 كجم • المستهدف: 20–25 كجم"}
+            ],
+            C: [
+                {name: "Smith Hip Thrust (Paused)", sets: 3, reps: "12–15", focus: "Glutes (عصر قوي مع ثبات ثانيتين)", gif: EXERCISE_GIFS["Smith Hip Thrust (Paused)"], baseline: "سجل سابق 40 كجم • المستهدف: 35–40 كجم (ثبات ثانيتين)", techniqueTip: TECHNIQUE_TIPS["Smith Hip Thrust (Paused)"]},
+                {name: "Dumbbell Romanian Deadlift (RDL)", sets: 3, reps: "10–12", focus: "Glutes + Hamstrings (خط الفصل الخلفي)", gif: EXERCISE_GIFS["Dumbbell Romanian Deadlift (RDL)"], baseline: "المستهدف: دمبلز 14–16 كجم", techniqueTip: TECHNIQUE_TIPS["Dumbbell Romanian Deadlift (RDL)"]},
+                {name: "Cable 45° Glute Medius Kickback", sets: 3, reps: "15", focus: "Glute Medius (رف المؤخرة بزاوية 45°)", gif: EXERCISE_GIFS["Cable 45° Glute Medius Kickback"], baseline: "تمرين جديد • المستهدف: 5–7.5 كجم", techniqueTip: TECHNIQUE_TIPS["Cable 45° Glute Medius Kickback"]},
+                {name: "45° Glute-Biased Hyperextension", sets: 3, reps: "12–15", focus: "Glutes + Hams (جلوتس أسفل الظهر)", gif: EXERCISE_GIFS["45° Glute-Biased Hyperextension"], baseline: "سجل سابق 10 كجم • المستهدف: 5–10 كجم", techniqueTip: TECHNIQUE_TIPS["45° Glute-Biased Hyperextension"]},
+                {name: "Mid Row or Lat Pulldown", sets: 3, reps: "10–12", focus: "Back (عرض وجمال الظهر والخصر)", gif: EXERCISE_GIFS["Mid Row or Lat Pulldown"], baseline: "سجل سابق 25–45 كجم • المستهدف: 25–30 كجم"},
+                {name: "Dumbbell Lateral Raise", sets: 3, reps: "12–15", focus: "Side Delts (أكتاف مرسومة لخصر أنحف)", gif: EXERCISE_GIFS["Dumbbell Lateral Raise"], baseline: "تمرين جديد • المستهدف: دمبلز 3–4 كجم", techniqueTip: TECHNIQUE_TIPS["Dumbbell Lateral Raise"]},
+                {name: "Incline Bench Reverse Crunch", sets: 3, reps: "12–15", focus: "Lower Core (شد البطن السفلي ورفع الحوض)", gif: EXERCISE_GIFS["Incline Bench Reverse Crunch"], baseline: "تمرين جديد • المستهدف: 12–15 تكرار بتركيز", techniqueTip: TECHNIQUE_TIPS["Incline Bench Reverse Crunch"]}
+            ]
+        };
+
+        function getActiveExercisesData(week = currentWeek) {
+            return (parseInt(week, 10) >= 9) ? exercisesDataPhase2 : exercisesDataPhase1;
+        }
+
+        function updatePhaseUI() {
+            const isPhase2 = parseInt(currentWeek, 10) >= 9;
+            const subTitleEl = document.getElementById('appSubtitle');
+            if (subTitleEl) {
+                if (isPhase2) {
+                    subTitleEl.innerHTML = `<span class="badge bg-warning text-dark me-1">المرحلة 2</span> <strong>برنامج النحت المتقدم للجلوتس والقوام الأنثوي (الأسابيع 9–16)</strong>`;
+                } else {
+                    subTitleEl.innerHTML = `<span class="badge bg-secondary me-1">المرحلة 1</span> <strong>سجل الأسابيع السابقة (الأسابيع 1–8)</strong>`;
+                }
+            }
+
+            const dayFocusA = document.getElementById('day-focus-A');
+            const daySubA = document.getElementById('day-sub-A');
+            const dayFocusB = document.getElementById('day-focus-B');
+            const daySubB = document.getElementById('day-sub-B');
+            const dayFocusC = document.getElementById('day-focus-C');
+            const daySubC = document.getElementById('day-sub-C');
+
+            if (isPhase2) {
+                if (dayFocusA) dayFocusA.innerHTML = `<i class="fa-solid fa-fire text-danger me-1"></i> Glute Max Density & Posterior Chain`;
+                if (daySubA) daySubA.innerText = `Day A • 7 تمارين أساسية`;
+                if (dayFocusB) dayFocusB.innerHTML = `<i class="fa-solid fa-fire text-danger me-1"></i> Glute Shelf, Quads & Hourglass Taper`;
+                if (daySubB) daySubB.innerText = `Day B • 7 تمارين أساسية`;
+                if (dayFocusC) dayFocusC.innerHTML = `<i class="fa-solid fa-fire text-danger me-1"></i> 360° Glute Isolation & Posterior Chain Sculpt`;
+                if (daySubC) daySubC.innerText = `Day C • 7 تمارين أساسية`;
+            } else {
+                if (dayFocusA) dayFocusA.innerHTML = `<i class="fa-solid fa-fire text-danger me-1"></i> تمارين الجزء السفلي والعلوي (Day A)`;
+                if (daySubA) daySubA.innerText = `Day A • 8 تمارين`;
+                if (dayFocusB) dayFocusB.innerHTML = `<i class="fa-solid fa-fire text-danger me-1"></i> تمارين الجزء السفلي والعلوي (Day B)`;
+                if (daySubB) daySubB.innerText = `Day B • 9 تمارين`;
+                if (dayFocusC) dayFocusC.innerHTML = `<i class="fa-solid fa-fire text-danger me-1"></i> تمارين الجزء السفلي والعلوي (Day C)`;
+                if (daySubC) daySubC.innerText = `Day C • 10 تمارين`;
+            }
+        }
+
         // State variables
         let currentDay = localStorage.getItem('gym_tracker_active_day') || 'A';
-        let currentWeek = localStorage.getItem('gym_tracker_active_week') || '1';
+        let currentWeek = localStorage.getItem('gym_tracker_active_week') || '9';
+        let exercisesData = getActiveExercisesData(currentWeek);
         let currentViewMode = localStorage.getItem('gym_tracker_view_mode') || 'cards';
         let showExerciseGifs = localStorage.getItem('gym_tracker_show_gifs') !== 'false';
         let autoSaveTimer = null;
@@ -1785,9 +1905,9 @@
 
             setCloudSyncStatus('syncing', 'جاري مزامنة الكل...');
 
-            // Collect all 8 weeks of progress
+            // Collect all 16 weeks of progress
             const progressList = [];
-            for (let w = 1; w <= 8; w++) {
+            for (let w = 1; w <= 16; w++) {
                 const weight = localStorage.getItem(`prog_w${w}_weight`) || '';
                 const waist = localStorage.getItem(`prog_w${w}_waist`) || '';
                 const progress = localStorage.getItem(`prog_w${w}_progress`) || '';
@@ -1797,11 +1917,12 @@
                 }
             }
 
-            // Collect all workouts across weeks 1..8 and days A, B, C
+            // Collect all workouts across weeks 1..16 and days A, B, C
             const workoutsList = [];
             ['A', 'B', 'C'].forEach(day => {
-                exercisesData[day].forEach((ex, idx) => {
-                    for (let w = 1; w <= 8; w++) {
+                for (let w = 1; w <= 16; w++) {
+                    const phaseData = (w >= 9) ? exercisesDataPhase2 : exercisesDataPhase1;
+                    phaseData[day].forEach((ex, idx) => {
                         const sets = [];
                         let hasData = false;
                         for (let s = 1; s <= ex.sets; s++) {
@@ -1830,8 +1951,8 @@
                                 note
                             });
                         }
-                    }
-                });
+                    });
+                }
             });
 
             try {
@@ -2018,10 +2139,13 @@
                     completedCount++;
                 }
 
-                // Gather History from previous weeks (weeks < currentWeek)
+                // Gather History from previous weeks within the same phase
+                const isPhase2 = parseInt(currentWeek, 10) >= 9;
+                const minWeek = isPhase2 ? 9 : 1;
+                const maxWeek = isPhase2 ? 16 : 8;
                 const historyList = [];
-                for (let w = 1; w <= 8; w++) {
-                    if (w === parseInt(currentWeek)) continue;
+                for (let w = minWeek; w <= maxWeek; w++) {
+                    if (w === parseInt(currentWeek, 10)) continue;
                     const weekSets = [];
                     let weekHasData = false;
                     for (let s = 1; s <= ex.sets; s++) {
@@ -2050,10 +2174,10 @@
                     }
                 }
 
-                // Determine last previous performance
-                let lastPerfText = "لا يوجد أداء مسجل سابقاً";
+                // Determine last previous performance or display initial baseline
+                let lastPerfText = ex.baseline ? `الهدف المبدئي: ${ex.baseline}` : "لا يوجد أداء مسجل سابقاً";
                 if (historyList.length > 0) {
-                    const prevWeeks = historyList.filter(h => h.week < parseInt(currentWeek));
+                    const prevWeeks = historyList.filter(h => h.week < parseInt(currentWeek, 10));
                     const targetHist = (prevWeeks.length > 0) ? prevWeeks[prevWeeks.length - 1] : historyList[historyList.length - 1];
                     lastPerfText = `أسبوع ${targetHist.week}: ${targetHist.setsSummary}${targetHist.rir ? ' — RIR ' + targetHist.rir : ''}`;
                 }
@@ -2250,7 +2374,7 @@
                 tdName.innerHTML = `<span class="badge bg-secondary me-1">${idx+1}</span> ${ex.name} <br><small class="text-muted">${ex.focus} (${ex.sets}×${ex.reps})</small>`;
                 tr.appendChild(tdName);
 
-                for (let s = 1; s <= 3; s++) {
+                for (let s = 1; s <= 4; s++) {
                     let tdSet = document.createElement('td');
                     if (s <= ex.sets) {
                         let key = `workout_${day}_w${currentWeek}_ex${idx}_s${s}`;
@@ -2292,7 +2416,7 @@
             if (cardsContainer) cardsContainer.innerHTML = '';
             if (tableBody) tableBody.innerHTML = '';
 
-            for (let w = 1; w <= 8; w++) {
+            for (let w = 1; w <= 16; w++) {
                 const weightKey = `prog_w${w}_weight`;
                 const waistKey = `prog_w${w}_waist`;
                 const progressKey = `prog_w${w}_progress`;
@@ -2466,6 +2590,8 @@
             const modalImg = document.getElementById('gifModalImage');
             const modalFocus = document.getElementById('gifModalFocusBadge');
             const modalTarget = document.getElementById('gifModalTargetBadge');
+            const modalTipBox = document.getElementById('gifModalTipBox');
+            const modalTipText = document.getElementById('gifModalTipText');
 
             if (modalTitle) modalTitle.innerText = `${ex.name}`;
             if (modalImg) {
@@ -2474,6 +2600,15 @@
             }
             if (modalFocus) modalFocus.innerText = `التركيز: ${ex.focus}`;
             if (modalTarget) modalTarget.innerText = `${ex.sets} مجموعات × ${ex.reps} تكرار`;
+
+            if (modalTipBox && modalTipText) {
+                if (ex.techniqueTip) {
+                    modalTipText.innerText = ex.techniqueTip;
+                    modalTipBox.classList.remove('d-none');
+                } else {
+                    modalTipBox.classList.add('d-none');
+                }
+            }
 
             const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('exerciseGifModal'));
             modal.show();
@@ -2854,6 +2989,8 @@
 
         // Render all days & views
         function renderAllViews() {
+            exercisesData = getActiveExercisesData(currentWeek);
+            updatePhaseUI();
             ['A', 'B', 'C'].forEach(day => {
                 renderCardsForDay(day);
                 buildDesktopTable(day);
@@ -2945,9 +3082,14 @@
             let noteText = "";
 
             if (!prevWeek) {
-                performanceCategory = "تسجيل أساسي للأداء (Baseline Session)";
+                performanceCategory = (currentWeekNum === 9) ? "بداية المرحلة 2 (Phase 2 Baseline Session)" : "تسجيل أساسي للأداء (Baseline Session)";
                 badgeClass = "perf-stable";
-                progressText = `هذا هو السجل الأول لهذا التمرين في الأسبوع ${currentWeekNum}. تم تسجيل ${validCurrentSets.length} مجموعات بمتوسط وزن ${avgCurrentWeight.toFixed(1)} كجم ومتوسط ${Math.round(avgCurrentReps)} تكرار.`;
+                progressText = (currentWeekNum === 9)
+                    ? `أول جلسة في برنامج المرحلة 2 المتقدم (الأسبوع 9). تم تسجيل ${validCurrentSets.length} مجموعات بمتوسط وزن ${avgCurrentWeight.toFixed(1)} كجم ومتوسط ${Math.round(avgCurrentReps)} تكرار.`
+                    : `هذا هو السجل الأول لهذا التمرين في الأسبوع ${currentWeekNum}. تم تسجيل ${validCurrentSets.length} مجموعات بمتوسط وزن ${avgCurrentWeight.toFixed(1)} كجم ومتوسط ${Math.round(avgCurrentReps)} تكرار.`;
+                if (exercise.baseline) {
+                    progressText += ` الهدف التدريبي المبدئي: (${exercise.baseline}).`;
+                }
 
                 if (avgCurrentReps >= plannedTarget.min && avgCurrentReps <= plannedTarget.max) {
                     weightText = `الوزن الحالي (${maxCurrentWeight} كجم) مناسب جداً ويقع ضمن المدى المستهدف (${exercise.reps} تكرار).`;
@@ -2960,7 +3102,7 @@
                     nextSessionText = `ثبّت الوزن الحالي وحاول الوصول إلى ${plannedTarget.min} تكرارات بمدى حركي كامل، أو خفف الوزن قليلاً إذا كان الـ RIR منخفضاً جداً.`;
                 }
 
-                noteText = `تأكد من الحفاظ على ثبات المسار الحركي والتحكم الكامل في الجزء السلبي (النزول) قبل التفكير في زيادة الأوزان.`;
+                noteText = exercise.techniqueTip || `تأكد من الحفاظ على ثبات المسار الحركي والتحكم الكامل في الجزء السلبي (النزول) قبل التفكير في زيادة الأوزان.`;
             } else {
                 const prevValidSets = prevWeek.sets.filter(s => s && s.weight && s.reps);
                 const maxPrevWeight = Math.max(...prevValidSets.map(s => parseFloat(s.weight)));
@@ -3016,7 +3158,7 @@
                     nextSessionText = `ركز على التكنيك الدقيق والنزول البطيء (Eccentric tempo) مع هذا الوزن قبل معاودة رفعه.`;
                 }
 
-                noteText = `عضلة التركيز المستهدفة: (${exercise.focus}). احرص على العزل العضلي الممتاز والمدى الكامل في كل عدة.`;
+                noteText = exercise.techniqueTip ? `${exercise.techniqueTip} | التركيز: (${exercise.focus})` : `عضلة التركيز المستهدفة: (${exercise.focus}). احرص على العزل العضلي الممتاز والمدى الكامل في كل عدة.`;
             }
 
             if (currentRir !== null) {
@@ -3069,11 +3211,14 @@
             modalInstance.show();
 
             setTimeout(() => {
-                const currentWeekNum = parseInt(currentWeek);
+                const currentWeekNum = parseInt(currentWeek, 10);
                 const currentWeekData = getExerciseWeekData(day, idx, currentWeekNum);
-                
+                const isPhase2 = currentWeekNum >= 9;
+                const minWeek = isPhase2 ? 9 : 1;
+                const maxWeek = isPhase2 ? 16 : 8;
+
                 const previousWeeksData = [];
-                for (let w = 1; w <= 8; w++) {
+                for (let w = minWeek; w <= maxWeek; w++) {
                     if (w !== currentWeekNum) {
                         previousWeeksData.push(getExerciseWeekData(day, idx, w));
                     }
@@ -3146,7 +3291,7 @@
                 exercisesData[day].forEach((ex, idx) => {
                     totalExercises++;
                     const curr = getExerciseWeekData(day, idx, currentWeekNum);
-                    const prev = getExerciseWeekData(day, idx, currentWeekNum - 1);
+                    const prev = (currentWeekNum === 9 || currentWeekNum === 1) ? null : getExerciseWeekData(day, idx, currentWeekNum - 1);
 
                     const currValidSets = curr.sets.filter(s => s && s.weight && s.reps);
                     if (currValidSets.length > 0) {
@@ -3191,7 +3336,9 @@
             }
 
             let overallProgressText = `تم تسجيل ${completedExercises} من أصل ${totalExercises} تمريناً في الأسبوع ${currentWeekNum}. `;
-            if (improvedList.length > 0) {
+            if (currentWeekNum === 9 && improvedList.length === 0 && stableList.length === 0) {
+                overallProgressText += `انطلاقة ممتازة في الأسبوع الأول من المرحلة 2! هذا الأسبوع يمثل خط الأساس (Baseline) لبرنامج الـ 8 أسابيع القادمة لمتابعة التدرج في الحمل.`;
+            } else if (improvedList.length > 0) {
                 overallProgressText += `أظهر البرنامج تطوراً إيجابياً في ${improvedList.length} تمريناً، مع ثبات واستقرار في ${stableList.length} تمريناً.`;
             } else {
                 overallProgressText += `ركز هذا الأسبوع على تثبيت الأوزان وضبط جودة التكنيك والتحكم في الحركة.`;
@@ -3209,7 +3356,9 @@
                 }
             }
 
-            let nextWeekText = `1. ركّز على زيادة تكرارات التمارين المستقرة (${stableList.length} تمارين) للوصول لأعلى المدى المحدد.\n2. التمارين التي تحسنت هذا الأسبوع، ثبّت وزنها الجديد لتأكيد السيطرة الحركية الكاملة.\n3. التمارين التي شهدت انخفاضاً، تأكد من أخذ راحة كافية (دقيقتين إلى 3 دقائق) قبل مجموعاتها.`;
+            let nextWeekText = (currentWeekNum === 9 && improvedList.length === 0 && stableList.length === 0)
+                ? `1. في الأسبوع 10، حافظ على نفس الأوزان التي سجلتها وركّز على زيادة التكرارات نحو الحد الأعلى للمدى المستهدف.\n2. احرص على الالتزام بمعدل RIR 2 لضمان الاستشفاء والتكيف مع التمارين الجديدة.\n3. ركّز على جودة النزول البطيء (3 ثوانٍ) في تمارين الـ RDL والـ Step-Ups.`
+                : `1. ركّز على زيادة تكرارات التمارين المستقرة (${stableList.length} تمارين) للوصول لأعلى المدى المحدد.\n2. التمارين التي تحسنت هذا الأسبوع، ثبّت وزنها الجديد لتأكيد السيطرة الحركية الكاملة.\n3. التمارين التي شهدت انخفاضاً، تأكد من أخذ راحة كافية (دقيقتين إلى 3 دقائق) قبل مجموعاتها.`;
 
             return {
                 hasEnoughData: true,
